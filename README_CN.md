@@ -94,22 +94,22 @@ cd "$HOME/myconfig"
 ./auto_config.zsh --profile linux install
 ```
 
-Linux profile 包含终端/编辑器配置，以及 `i3`、`awesome`、`polybar`、`picom`、
-`rofi`、`dunst`、`zathura`、`warpd` 等 Linux 桌面配置。Claude Code 配置不在默认
-profile 中，需要时手动指定安装。
+Linux profile 包含 Ghostty、Alacritty 和其他终端/编辑器配置，以及 `i3`、
+`awesome`、`polybar`、`picom`、`rofi`、`dunst`、`zathura`、`warpd` 等
+Linux 桌面配置。Claude Code 配置不在默认 profile 中，需要时手动指定安装。
 
 桌面相关软件：
 
 ```sh
 sudo pacman -S picom feh variety lxappearance kvantum polkit-gnome
-paru -S polybar-git rofi alacritty xclip warpd autotiling wmfocus
+paru -S polybar-git rofi ghostty alacritty xclip warpd autotiling wmfocus
 sudo pacman -S awesome
 ```
 
 字体：
 
 ```sh
-paru -S ttf-jetbrains-mono-nerd ttf-unifont siji-git ttf-font-awesome
+paru -S ttf-fira-code ttf-jetbrains-mono-nerd ttf-unifont siji-git ttf-font-awesome
 paru -S wqy-bitmapfont wqy-microhei wqy-microhei-lite wqy-zenhei \
   adobe-source-han-mono-cn-fonts adobe-source-han-sans-cn-fonts \
   adobe-source-han-serif-cn-fonts

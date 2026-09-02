@@ -7,6 +7,10 @@ confirm-close-surface = false
 mouse-hide-while-typing = true
 macos-option-as-alt = true
 
+# Use the Linux window manager's decorations instead of the GTK titlebar.
+# This setting has no effect on macOS.
+gtk-titlebar = false
+
 keybind = super+shift+enter=new_window
 
 # Match the previous Alacritty scroll shortcuts.

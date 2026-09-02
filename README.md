@@ -97,23 +97,23 @@ cd "$HOME/myconfig"
 ./auto_config.zsh --profile linux install
 ```
 
-The Linux profile includes the terminal/editor configs and Linux desktop pieces
-such as `i3`, `awesome`, `polybar`, `picom`, `rofi`, `dunst`, `zathura`, and
-`warpd`. Claude Code config is not part of the default profile; install those
-entries explicitly if needed.
+The Linux profile includes the Ghostty, Alacritty, terminal/editor configs and
+Linux desktop pieces such as `i3`, `awesome`, `polybar`, `picom`, `rofi`,
+`dunst`, `zathura`, and `warpd`. Claude Code config is not part of the default
+profile; install those entries explicitly if needed.
 
 Desktop packages:
 
 ```sh
 sudo pacman -S picom feh variety lxappearance kvantum polkit-gnome
-paru -S polybar-git rofi alacritty xclip warpd autotiling wmfocus
+paru -S polybar-git rofi ghostty alacritty xclip warpd autotiling wmfocus
 sudo pacman -S awesome
 ```
 
 Fonts:
 
 ```sh
-paru -S ttf-jetbrains-mono-nerd ttf-unifont siji-git ttf-font-awesome
+paru -S ttf-fira-code ttf-jetbrains-mono-nerd ttf-unifont siji-git ttf-font-awesome
 paru -S wqy-bitmapfont wqy-microhei wqy-microhei-lite wqy-zenhei \
   adobe-source-han-mono-cn-fonts adobe-source-han-sans-cn-fonts \
   adobe-source-han-serif-cn-fonts
