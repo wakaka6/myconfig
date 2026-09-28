@@ -92,9 +92,9 @@ function M.get_tags(env, s, total_screens)
 		if role == M.ROLE_PRIMARY then
 			return { "proj-main" }
 		elseif role == M.ROLE_SECONDARY then
-			return { "web", "chat", "misc" }
+			return { "chat", "misc" }
 		else -- ROLE_TERTIARY
-			return { "debug", "db", "rdp" }
+			return { "web", "debug", "db", "rdp" }
 		end
 	elseif env == M.ENV_HOME then
 		-- 家里双屏配置
