@@ -12,3 +12,15 @@ alias pxy="proxychains -q"
 alias transc="proxychains -q trans -t en -shell"
 alias transe="proxychains -q trans -t zh -shell"
 alias transl="proxychains -q trans -t en+zh -shell"
+
+_amethyst_floating_script="$HOME/myconfig/amethyst/scripts/floating.rb"
+if [[ ! -x "$_amethyst_floating_script" ]]; then
+    _amethyst_floating_script="${${(%):-%N}:A:h}/../amethyst/scripts/floating.rb"
+fi
+
+amfloat() {
+    "$_amethyst_floating_script" "$@"
+}
+
+# NOTE: no `kitten ssh` alias — it would set TERM=xterm-kitty on hop1, which
+# nested ssh then inherits and breaks hop2. ~/.ssh/config SetEnv TERM handles it.

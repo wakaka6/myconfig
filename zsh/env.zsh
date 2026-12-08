@@ -41,6 +41,7 @@ if [[ -n "$KITTY_WINDOW_ID" || "$TERM" == "xterm-kitty" || -n "$WEZTERM_PANE" ||
 elif [[ "$HERDR_ENV" == "1" && ( -n "$KITTY_PID" || -n "$KITTY_INSTALLATION_DIR" || "$TERMINFO" == *kitty* ) ]]; then
     # Inside Herdr whose outer terminal is kitty.
     export PI_FORCE_IMAGE_PROTOCOL=kitty
+    export PI_FORCE_HYPERLINKS=1
 fi
 
 export OMO_DISABLE_POSTHOG=1
