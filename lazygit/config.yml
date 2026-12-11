@@ -36,9 +36,11 @@ gui:
   showCommandLog: true
   commandLogSize: 8
 git:
+  # press `|` in the diff view to cycle: delta (line diff) <-> difftastic (syntax-aware, ignores reformatting)
   pagers:
     - colorArg: always
       pager: delta --dark --paging=never --24-bit-color=never --syntax-theme="OneHalfDark"
+    - externalDiffCommand: difft --color=always --display=inline
   commit:
     signOff: false
   merging:
