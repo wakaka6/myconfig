@@ -163,8 +163,8 @@ Leader key: `<Space>`
 
 | Key | Action |
 |-----|--------|
-| `<Leader>w` | Hop by word |
-| `<Leader>/` | Hop by pattern |
+| `<Leader>w` | Easy motion by word (flash.nvim) |
+| `<Leader>/` | Easy motion by pattern (flash.nvim) |
 | `<Leader>u` | Toggle undotree |
 | `tt` | Toggle file tree |
 | `<Leader>;` | Dropbar symbol picker |

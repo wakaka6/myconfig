@@ -9,5 +9,6 @@ return {
 	require("user.conf.lsp.formatting"),
 	require("user.conf.lsp.fold"),
 
-	require("user.conf.lsp.go").vim_go,
+	require("user.conf.lsp.go").nvim_go,
+	require("user.conf.lsp.rust"),
 }

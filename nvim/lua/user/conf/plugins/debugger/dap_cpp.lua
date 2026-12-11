@@ -73,5 +73,5 @@ dap.configurations.cpp = {
 }
 
 dap.configurations.c = dap.configurations.cpp
-dap.configurations.rust = dap.configurations.cpp
+-- rust: use rustaceanvim `:RustLsp debuggables` (needs codelldb) when DAP is enabled
 

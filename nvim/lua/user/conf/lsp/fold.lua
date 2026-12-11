@@ -47,11 +47,9 @@ return {
 
 			vim.keymap.set("n", "zR", nvim_ufo.openAllFolds)
 			vim.keymap.set("n", "zM", nvim_ufo.closeAllFolds)
+			vim.keymap.set("n", "zp", function()
+				nvim_ufo.peekFoldedLinesUnderCursor()
+			end, { desc = "Peek folded lines" })
 		end,
-	},
-	{
-		"anuvyklack/fold-preview.nvim",
-		event = "VeryLazy",
-		dependencies = "anuvyklack/keymap-amend.nvim",
 	},
 }

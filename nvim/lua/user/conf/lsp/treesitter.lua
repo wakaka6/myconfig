@@ -1,62 +1,57 @@
 return {
-	"nvim-treesitter/nvim-treesitter",
-	event = { "BufReadPre", "BufNewFile" },
-	build = ":TSUpdate",
-	dependencies = {
-		"windwp/nvim-ts-autotag",
-	},
-	config = function()
-		local status_ok, nt = pcall(require, "nvim-treesitter.configs")
-		if not status_ok then
-			return
-		end
+	{
+		"nvim-treesitter/nvim-treesitter",
+		branch = "main",
+		lazy = false,
+		build = ":TSUpdate",
+		config = function()
+			local ts = require("nvim-treesitter")
+			ts.setup({})
 
-		nt.setup({
-			ensure_installed = {
+			local ensure_installed = {
 				"c",
 				"cpp",
 				"go",
 				"python",
 				"lua",
 				"markdown",
-			},
+				"rust",
+				"toml",
+			}
+			local installed = {}
+			for _, lang in ipairs(ts.get_installed()) do
+				installed[lang] = true
+			end
+			local to_install = {}
+			for _, lang in ipairs(ensure_installed) do
+				if not installed[lang] then
+					table.insert(to_install, lang)
+				end
+			end
+			if #to_install > 0 then
+				ts.install(to_install)
+			end
 
-			autotag = {
-				enable = true,
-			},
-
-			sync_install = false,
-
-			auto_install = false,
-
-			ignore_install = { "all" },
-
-			highlight = {
-				-- `false` will disable the whole extension
-				enable = true,
-
-				-- NOTE: these are the names of the parsers and not the filetype. (for example if you want to
-				-- disable highlighting for the `tex` filetype, you need to include `latex` in this list as this is
-				-- the name of the parser)
-				-- list of language that will be disabled
-				disable = function(lang, buf)
+			vim.api.nvim_create_autocmd("FileType", {
+				group = vim.api.nvim_create_augroup("UserTreesitterHighlight", { clear = true }),
+				callback = function(args)
+					local buf = args.buf
+					if vim.bo[buf].filetype == "vim" then
+						return
+					end
 					local max_filesize = 100 * 1024 -- 100 KB
-					local ok, stats = pcall(vim.loop.fs_stat, vim.api.nvim_buf_get_name(buf))
-					if vim.api.nvim_buf_get_option(buf, "filetype") == "vim" then
-						return true
-					end
+					local ok, stats = pcall((vim.uv or vim.loop).fs_stat, vim.api.nvim_buf_get_name(buf))
 					if ok and stats and stats.size > max_filesize then
-						return true
+						return
 					end
+					pcall(vim.treesitter.start, buf)
 				end,
-
-				additional_vim_regex_highlighting = { "markdown" },
-			},
-		})
-
-		-- Config curl proxy to download parsers
-		-- require("nvim-treesitter.install").command_extra_args = {
-		--     curl = { "--proxy", "<proxy url>" },
-		-- }
-	end,
+			})
+		end,
+	},
+	{
+		"windwp/nvim-ts-autotag",
+		event = { "BufReadPre", "BufNewFile" },
+		opts = {},
+	},
 }

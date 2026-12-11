@@ -24,20 +24,4 @@ M.nlint = {
 	end,
 }
 
-M.null_ls = {
-	"nvimtools/none-ls.nvim",
-	dependencies = { "nvim-lua/plenary.nvim" },
-	config = function()
-		local null_ls = require("null-ls")
-
-		null_ls.setup({
-			sources = {
-				null_ls.builtins.diagnostics.pylint.with({
-					Args = { "--disable=E0401", "--rcfile=~/.config/pylintrc" },
-				}),
-			},
-		})
-	end,
-}
-
 return M

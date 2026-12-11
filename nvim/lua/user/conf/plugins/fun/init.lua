@@ -33,5 +33,4 @@ return {
 			-- require("cellular-automaton").register_animation(config)
 		end,
 	},
-	require("user.conf.plugins.fun.goyo"),
 }

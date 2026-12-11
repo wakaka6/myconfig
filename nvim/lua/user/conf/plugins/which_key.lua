@@ -147,13 +147,13 @@ return {
 			-- Normal mode mappings with <leader> prefix
 			{
 				mode = "n",
-				{ "<leader>u", "<cmd>MundoToggle<CR>", desc = "undotree", icon = "󰕍" },
+				{ "<leader>u", "<cmd>Undotree<CR>", desc = "undotree", icon = "󰕍" },
 				{ "<leader>|", "a<,.><ESC>", desc = "Insert mark", icon = "󰃀" },
 				{ "<leader><leader>", '<ESC>/<,.><CR>:nohlsearch<CR>"_c4l', desc = "Find mark", icon = "󰍉" },
 				
-				-- hop easyemotion
-				{ "<leader>w", "<cmd>HopWord<CR>", desc = "Easy Emotion by word", icon = "󰉁" },
-				{ "<leader>/", "<cmd>HopPattern<CR>", desc = "Easy Emotion by pattern search", icon = "󰈞" },
+				-- easy motion (flash.nvim, mappings defined in editor_enhance/hop.lua)
+				{ "<leader>w", desc = "Easy Emotion by word", icon = "󰉁" },
+				{ "<leader>/", desc = "Easy Emotion by pattern search", icon = "󰈞" },
 				
 				-- Buffer navigation
 				{ "<leader>[", "<cmd>bprevious<CR>", desc = "Previous buffer", icon = "󰒮" },
@@ -197,7 +197,9 @@ return {
 				{ "<leader>g=", desc = "Next hunk", icon = "󰒭" },
 				{ "<leader>g-", desc = "Previous hunk", icon = "󰒮" },
 				
-				-- debug group
+				-- debug group (only when vim.g.enable_dap = true)
+				{
+				cond = vim.g.enable_dap == true,
 				{ "<leader>d", group = "debug", icon = "󰃤" },
 				{ "<leader>dc", "<Cmd>tabe .dap_launch.json<CR><Cmd>LoadDebugLaunchJsonTemplate<CR>", desc = "Create debug file", icon = "󰈔" },
 				{ "<leader>de", '<Cmd>lua require("dapui").eval()<CR>', desc = "show expression value on hover window", icon = "󰍉" },
@@ -209,6 +211,7 @@ return {
 				{ "<leader>du", "<Cmd>lua require'dap'.up()<CR>", desc = "Go up stack frame", icon = "󰁝" },
 				{ "<leader>dd", "<Cmd>lua require'dap'.down()<CR>", desc = "Go down stack frame", icon = "󰁅" },
 				{ "<leader>dR", "<Cmd>lua require'dap'.run_to_cursor()<CR>", desc = "Go to current cursor", icon = "󰑮" },
+				},
 				
 				-- find group
 				{ "<leader>f", group = "find", icon = "󰈞" },
@@ -241,8 +244,11 @@ return {
 			{
 				mode = "v",
 				{ "<leader>c", group = "code action", icon = "󰅱" },
-				{ "<leader>d", group = "debug", icon = "󰃤" },
-				{ "<leader>de", '<Cmd>lua require("dapui").eval()<CR>', desc = "show expression value on hover window", icon = "󰍉" },
+				{
+					cond = vim.g.enable_dap == true,
+					{ "<leader>d", group = "debug", icon = "󰃤" },
+					{ "<leader>de", '<Cmd>lua require("dapui").eval()<CR>', desc = "show expression value on hover window", icon = "󰍉" },
+				},
 				{ "<leader>g", group = "git", icon = "󰊢" },
 				{ "<leader>gs", desc = "Stage hunk", icon = "󰐕" },
 				{ "<leader>hr", desc = "Reset hunk", icon = "󰜉" },
@@ -279,6 +285,7 @@ return {
 			-- Function keys for debugging
 			{
 				mode = "n",
+				cond = vim.g.enable_dap == true,
 				{ "<F5>", desc = "Debug: Continue", icon = "󰐊" },
 				{ "<F9>", desc = "Debug: Toggle breakpoint", icon = "󰏃" },
 				{ "<F10>", desc = "Debug: Step over", icon = "󰒭" },

@@ -1,4 +1,8 @@
 -- Global Config
+
+-- Debugger (nvim-dap) switch: set to true to load DAP + its keymaps
+vim.g.enable_dap = false
+
 vim.opt.tabstop = 4
 vim.opt.softtabstop = 4
 vim.opt.shiftwidth = 4

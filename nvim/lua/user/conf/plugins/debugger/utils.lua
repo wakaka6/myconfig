@@ -64,7 +64,7 @@ function M.store_breakpoints()
 	local bps = {}
 	local breakpoints_by_buf = breakpoints.get()
 	for buf, buf_bps in pairs(breakpoints_by_buf) do
-		if buf == vim.api.nvim_buf_get_number(0) then
+		if buf == vim.api.nvim_get_current_buf() then
 			bps[vim.api.nvim_buf_get_name(buf)] = buf_bps
 		end
 	end
@@ -99,7 +99,7 @@ function M.load_breakpoints()
 	local bps = vim.fn.json_decode(content)
 	for bufname, buf_bps in pairs(bps) do
 		if vim.api.nvim_buf_get_name(0) == bufname then
-			local bufnr = vim.api.nvim_buf_get_number(0)
+			local bufnr = vim.api.nvim_get_current_buf()
 			for _, bp in pairs(buf_bps) do
 				local line = bp.line
 				local opts = {

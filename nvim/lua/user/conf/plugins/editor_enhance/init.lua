@@ -15,7 +15,12 @@ return {
 	-- Eazy Motion Everywhere
 	require("user.conf.plugins.editor_enhance.hop"),
 
-	"gcmt/wildfire.vim",
+	{
+		"sustech-data/wildfire.nvim",
+		event = "VeryLazy",
+		dependencies = { "nvim-treesitter/nvim-treesitter" },
+		opts = {},
+	},
 
 	-- 更改包裹的内容
 	require("user.conf.plugins.editor_enhance.vim-sandwich"),

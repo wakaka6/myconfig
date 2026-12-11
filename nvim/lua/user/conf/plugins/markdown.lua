@@ -1,43 +1,32 @@
 return {
 	{
-		"iamcco/markdown-preview.nvim",
-		cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
-		build = function()
-			vim.fn["mkdp#util#install"]()
+		-- Browser preview (pure Lua, no Node). Successor of iamcco/markdown-preview.nvim usage here.
+		"selimacerbas/mdkite.nvim",
+		dependencies = { "selimacerbas/kitehost.nvim" },
+		cmd = { "MdKite" },
+		ft = { "markdown" },
+		config = function()
+			require("mdkite").setup({
+				port = 0,
+				open_browser = true,
+				default_theme = "dark",
+				scroll_sync = true,
+			})
+			-- keep the old habit: <C-p> toggles preview in markdown buffers
+			local function map_toggle(buf)
+				vim.keymap.set("n", "<C-p>", "<cmd>MdKite toggle<CR>", { buffer = buf, silent = true, desc = "Markdown preview toggle" })
+			end
+			vim.api.nvim_create_autocmd("FileType", {
+				group = vim.api.nvim_create_augroup("UserMdKite", { clear = true }),
+				pattern = "markdown",
+				callback = function(args)
+					map_toggle(args.buf)
+				end,
+			})
+			if vim.bo.filetype == "markdown" then
+				map_toggle(0)
+			end
 		end,
-		init = function()
-			vim.g.mkdp_filetypes = { "markdown" }
-			vim.cmd([[autocmd FileType markdown nmap <C-p> <Plug>MarkdownPreviewToggle]])
-			vim.g.mkdp_auto_start = 0
-			vim.g.mkdp_auto_close = 1
-			vim.g.mkdp_refresh_slow = 0
-			vim.g.mkdp_command_for_global = 0
-			vim.g.mkdp_open_to_the_world = 0
-			vim.g.mkdp_open_ip = ""
-			vim.g.mkdp_browser = ""
-			vim.g.mkdp_echo_preview_url = 0
-			vim.g.mkdp_browserfunc = ""
-			vim.g.mkdp_preview_options = {
-				mkit = {},
-				katex = {},
-				uml = {},
-				maid = {},
-				disable_sync_scroll = 0,
-				sync_scroll_type = "middle",
-				hide_yaml_meta = 1,
-				sequence_diagrams = {},
-				flowchart_diagrams = {},
-				content_editable = false,
-				disable_filename = 0,
-				toc = {},
-			}
-			vim.g.mkdp_highlight_css = ""
-			vim.g.mkdp_port = ""
-			vim.g.mkdp_page_title = "「${name}」"
-			vim.g.mkdp_filetypes = { "markdown" }
-			vim.g.mkdp_theme = "dark"
-		end,
-		ft = { "markdown", "md" },
 	},
 	-- {
 	-- 	"ferrine/md-img-paste.vim",

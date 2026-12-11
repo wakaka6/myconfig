@@ -1,8 +1,7 @@
 return {
-    'glepnir/dashboard-nvim',
-    event = 'VimEnter',
-    dependencies = {'nvim-tree/nvim-web-devicons'},
-    commit = '1c8b82c5b02bb890862538be2061e37ef801a99b',
+	"nvimdev/dashboard-nvim",
+	event = "VimEnter",
+	dependencies = { "nvim-tree/nvim-web-devicons" },
     config = function()
         local status_ok, db = pcall(require, "dashboard")
         if not status_ok then

@@ -1,5 +1,5 @@
 return {
-	"NvChad/nvim-colorizer.lua",
+	"catgoose/nvim-colorizer.lua",
 	config = function()
 		require("colorizer").setup({
 			filetypes = { "*" },
@@ -27,7 +27,6 @@ return {
 				"!prompt",
 				"!NvimTree",
 				"!dashboard",
-				"!packer",
 				"!lspinfo",
 				"!TelescopePrompt",
 				"!TelescopeResults",

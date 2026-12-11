@@ -15,7 +15,7 @@ end
 
 local bufIsBig = function(bufnr)
 	local max_filesize = 100 * 1024 -- 100 KB
-	local ok, stats = pcall(vim.loop.fs_stat, vim.api.nvim_buf_get_name(bufnr))
+	local ok, stats = pcall((vim.uv or vim.loop).fs_stat, vim.api.nvim_buf_get_name(bufnr))
 	if ok and stats and stats.size > max_filesize then
 		return true
 	else
@@ -55,7 +55,7 @@ end
 
 M.config = {
 	"hrsh7th/nvim-cmp",
-	event = "InsertEnter",
+	event = { "InsertEnter", "CmdlineEnter" },
 	dependencies = vim.list_extend({
 		"hrsh7th/cmp-buffer",
 		"hrsh7th/cmp-path",
@@ -63,6 +63,7 @@ M.config = {
 		"hrsh7th/cmp-nvim-lua",
 		"hrsh7th/cmp-cmdline",
 		"hrsh7th/cmp-calc",
+		"ray-x/cmp-treesitter",
 		-- "andersevenrud/cmp-tmux",
 		{
 			"onsails/lspkind.nvim", -- vscode like icons
@@ -96,13 +97,12 @@ M.config = {
 		local snippet_source = SNIPPET_ENGINE == "luasnip" and { name = "luasnip" } or { name = "ultisnips" }
 		
 		local default_cmp_sources = cmp.config.sources({
-			{ name = "copilot" },
+			-- { name = "copilot" }, -- disabled with copilot.lua (see editor_enhance/copilot.lua)
 			{ name = "nvim_lsp" },
 			snippet_source,
 			{ name = "buffer" },
 			{ name = "path" },
 			{ name = "nvim_lua" },
-			{ name = "cmdline" },
 			{ name = "calc" },
 		})
 
@@ -247,19 +247,50 @@ M.config = {
 			end,
 		})
 		
+		-- Cmdline completion (replaces wilder.nvim)
+		cmp.setup.cmdline({ "/", "?" }, {
+			mapping = cmp.mapping.preset.cmdline(),
+			sources = {
+				{ name = "buffer" },
+			},
+		})
+
+		cmp.setup.cmdline(":", {
+			mapping = cmp.mapping.preset.cmdline(),
+			sources = cmp.config.sources({
+				{ name = "path" },
+			}, {
+				{ name = "cmdline" },
+			}),
+		})
+
 		-- If a file is too large, I don't want to add to it's cmp sources treesitter, see:
 		-- https://github.com/hrsh7th/nvim-cmp/issues/1522
-		vim.api.nvim_create_autocmd("BufReadPre", {
-			callback = function(tt)
-				local sources = vim.deepcopy(default_cmp_sources)
-				if not bufIsBig(tt.buf) then
-					table.insert(sources, { name = "treesitter", group_index = 2 })
-				end
-				cmp.setup.buffer({
-					sources = sources,
-				})
+		local function setup_buffer_sources(buf)
+			if vim.bo[buf].buftype ~= "" then
+				return
+			end
+			local sources = vim.deepcopy(default_cmp_sources)
+			if not bufIsBig(buf) then
+				table.insert(sources, { name = "treesitter", group_index = 2 })
+			end
+			vim.api.nvim_buf_call(buf, function()
+				cmp.setup.buffer({ sources = sources })
+			end)
+		end
+
+		vim.api.nvim_create_autocmd("BufReadPost", {
+			group = vim.api.nvim_create_augroup("UserCmpTreesitter", { clear = true }),
+			callback = function(args)
+				setup_buffer_sources(args.buf)
 			end,
 		})
+		-- nvim-cmp loads lazily on InsertEnter: also cover buffers opened before that
+		for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+			if vim.api.nvim_buf_is_loaded(buf) and vim.api.nvim_buf_get_name(buf) ~= "" then
+				setup_buffer_sources(buf)
+			end
+		end
 	end,
 }
 

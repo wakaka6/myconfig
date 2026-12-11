@@ -1,21 +1,13 @@
-return {
-	"simnalamburt/vim-mundo",
-	lazy = false,
-	cond = not vim.g.vscode,
-	config = function()
-		vim.cmd([[
-        if has("persistent_undo")
-           let target_path = expand('~/.undodir')
+if not vim.g.vscode then
+	local target_path = vim.fn.expand("~/.undodir")
+	if vim.fn.isdirectory(target_path) == 0 then
+		vim.fn.mkdir(target_path, "p", 0700)
+	end
+	vim.opt.undodir = target_path
+	vim.opt.undofile = true
 
-            " create the directory and any parent directories
-            " if the location does not exist.
-            if !isdirectory(target_path)
-                call mkdir(target_path, "p", 0700)
-            endif
+	-- Neovim 0.12 built-in undotree (replaces simnalamburt/vim-mundo)
+	pcall(vim.cmd, "packadd nvim.undotree")
+end
 
-            let &undodir=target_path
-            set undofile
-        endif
-        ]])
-	end,
-}
+return {}

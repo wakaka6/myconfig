@@ -44,10 +44,8 @@ return {
 		end
 
 		local ignore_focus = {
-			"coc-explorer",
-			"Mundo",
+			"nvim-undotree",
 			"help",
-			"vim-plug",
 			"toggleterm",
 			"codeql_panel",
 			"codeql_explorer",
@@ -134,7 +132,7 @@ return {
 					},
 				},
 				lualine_b = { "branch", "diff", "diagnostics" },
-				lualine_c = { custom_fname, "copilot" },
+				lualine_c = { custom_fname --[[, "copilot" ]] }, -- copilot disabled
 				lualine_x = {
 					"filetype",
 					mixed_indent,

@@ -71,10 +71,6 @@ return {
                     --   end
                     -- end,
                     offsets = { 
-                        { filetype = "coc-explorer", text = "EXPLORER", 
-                        -- highlight = { fg = '#FFB86C', bg = '#191A21', bold = true, italic = true, }, 
-                        highlight = "BufferLineOffsetTable", -- define in wakaka6/Dracula.nvim theme 
-                        padding = 1 }, 
                         { filetype = "NvimTree", text = "EXPLORER", 
                         -- highlight = { fg = '#FFB86C', bg = '#191A21', bold = true, italic = true, }, 
                         highlight = "BufferLineOffsetTable", -- define in wakaka6/Dracula.nvim theme 

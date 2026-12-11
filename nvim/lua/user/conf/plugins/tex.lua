@@ -5,7 +5,6 @@ return {
 	"lervag/vimtex",
 	lazy = false, -- we don't want to lazy load VimTeX
 	ft = "tex", -- load only for TeX files
-	tag = "v2.15", -- uncomment to pin to a specific release
 	config = function()
 		-- Define a custom shortcut to trigger VimtexView
 		vim.api.nvim_set_keymap("n", "<leader>v", "<plug>(vimtex-view)", { noremap = true, silent = true })

@@ -4,11 +4,12 @@
 
 -- config adapter
 local dap = require('dap')
+local sys_python = vim.fn.exepath('python3') ~= '' and vim.fn.exepath('python3') or 'python3'
 
 dap.adapters.python = {
   type = 'executable';
   -- command = 'path/to/virtualenvs/debugpy/bin/python';
-  command = '/usr/bin/python';
+  command = sys_python;
   args = { '-m', 'debugpy.adapter' };
 }
 
@@ -36,7 +37,7 @@ dap.configurations.python = {
       elseif vim.fn.executable(venv_command) == 1 then
         return venv_command
       else
-        return '/usr/bin/python'
+        return sys_python
       end
 
     end

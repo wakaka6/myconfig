@@ -4,7 +4,6 @@ end
 
 return {
 	require("user.conf.theme.colorscheme").custom,
-	"ryanoasis/vim-devicons",
 	require("user.conf.theme.lualine"),
 	require("user.conf.theme.bufferline"),
 	require("user.conf.theme.dashboard"),

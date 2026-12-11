@@ -1,4 +1,4 @@
-if not vim.g.vscode then
+if vim.g.vscode or not vim.g.enable_dap then
 	return {}
 end
 vim.cmd([[
@@ -13,6 +13,7 @@ return {
 	dependencies = {
 		"theHamsta/nvim-dap-virtual-text",
 		"rcarriga/nvim-dap-ui",
+		"nvim-neotest/nvim-nio",
 		"jbyuki/one-small-step-for-vimkind",
 	},
 	keys = {
@@ -48,13 +49,13 @@ return {
 		local dap_breakpoint = {
 			error = {
 				text = "●",
-				texthl = "LspDiagnosticsDeafultError",
+				texthl = "DiagnosticError",
 				linehl = "",
 				numhl = "",
 			},
 			cond = {
 				text = "◆",
-				texthl = "LspDiagnosticsDefaultWarning",
+				texthl = "DiagnosticWarn",
 				linehl = "",
 				numhl = "",
 			},
@@ -66,15 +67,15 @@ return {
 			},
 			rejected = {
 				text = "󰃤",
-				texthl = "LspDiagnosticsDefaultHint",
+				texthl = "DiagnosticHint",
 				linehl = "",
 				numhl = "",
 			},
 			stopped = {
 				text = "",
-				texthl = "LspDiagnosticsDefaultInformation",
+				texthl = "DiagnosticInfo",
 				linehl = "DiagnosticUnderlineInfo",
-				numhl = "LspDiagnosticsDefaultInformation",
+				numhl = "DiagnosticInfo",
 			},
 		}
 
@@ -117,7 +118,7 @@ return {
 			},
 			-- Expand lines larger than the window
 			-- Requires >= 0.7
-			expand_lines = vim.fn.has("nvim-0.7"),
+			expand_lines = true,
 			-- Layouts define sections of the screen to place windows.
 			-- The position can be "left", "right", "top" or "bottom".
 			-- The size specifies the height/width depending on position. It can be an Int
@@ -181,7 +182,7 @@ return {
 			debug_open()
 
 			if vim.bo.filetype == "python" then
-				dapui.close(3)
+				dapui.close({ layout = 3 })
 			end
 		end
 		dap.listeners.before.event_terminated["dapui_config"] = function()
@@ -218,11 +219,7 @@ return {
 		require("user.conf.plugins.debugger.dap_python")
 		require("user.conf.plugins.debugger.dap_lua")
 		-- =================== mappping ========================
-		vim.keymap.set("n", "<F9>", "<leader>db", { noremap = true, silent = true })
-		vim.keymap.set("n", "<F5>", ':lua require"dap".continue()<CR>', { noremap = true, silent = true })
-		vim.keymap.set("n", "<F10>", ':lua require"dap".step_over()<CR>', { noremap = true, silent = true })
-		vim.keymap.set("n", "<F11>", ':lua require"dap".step_into()<CR>', { noremap = true, silent = true })
-		vim.keymap.set("n", "<F12>", ':lua require"dap".step_out()<CR>', { noremap = true, silent = true })
+		-- F5/F9/F10/F11/F12 are defined in `keys` above (lazy-load triggers)
 		-- =================== autocmd ========================
 	end,
 }
