@@ -4,8 +4,12 @@
 export GOPATH="$HOME/code/gospace"
 export PATH=$PATH:$GOPATH/bin
 export PATH="$HOME/.cache/.bun/bin:$PATH"
-export JAVA_HOME=$(/usr/libexec/java_home -v 1.8)
-export PATH="$JAVA_HOME/bin:$PATH"
+if [[ -x "/usr/libexec/java_home" ]]; then
+    if JAVA_HOME=$(/usr/libexec/java_home -v 1.8 2>/dev/null); then
+        export JAVA_HOME
+        export PATH="$JAVA_HOME/bin:$PATH"
+    fi
+fi
 export EDITOR="nvim"
 export XDG_CONFIG_HOME=$HOME/.config
 export XDG_CACHE_HOME=$HOME/.cache
