@@ -30,4 +30,7 @@ return {
 	require("user.conf.plugins.visually_enhance.nvim-scrollbar"),
 	require("user.conf.plugins.visually_enhance.nvim-hlslens"),
 	{ "lukas-reineke/virt-column.nvim", opts = {} },
+
+	-- inline LSP diagnostics
+	require("user.conf.plugins.visually_enhance.tiny-inline-diagnostic"),
 }

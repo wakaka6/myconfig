@@ -129,6 +129,7 @@ return {
 
 		-- Change the Diagnostic symbols in the sign column (gutter)
 		vim.diagnostic.config({
+			virtual_text = false, -- rendered by tiny-inline-diagnostic.nvim instead
 			signs = {
 				text = {
 					[vim.diagnostic.severity.ERROR] = " ",
