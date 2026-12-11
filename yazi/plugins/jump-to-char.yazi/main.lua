@@ -1,4 +1,4 @@
---- @since 25.2.7
+--- @since 25.5.31
 
 local AVAILABLE_CHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789."
 
@@ -24,9 +24,9 @@ return {
 
 		local kw = escape(cands[idx].on)
 		if changed(kw) then
-			ya.manager_emit("find_do", { "^" .. kw })
+			ya.emit("find_do", { "^" .. kw })
 		else
-			ya.manager_emit("find_arrow", {})
+			ya.emit("find_arrow", {})
 		end
 	end,
 }

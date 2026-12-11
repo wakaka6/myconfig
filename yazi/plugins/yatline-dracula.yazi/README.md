@@ -11,7 +11,7 @@ Dracula theme For [yatline.yazi](https://github.com/imsi32/yatline.yazi)
 
 ## Requirements
 
-- [yazi](https://github.com/sxyazi/yazi) version >= 25.5.31
+- [yazi](https://github.com/sxyazi/yazi) version >= 25.12.29 (same floor as current yatline.yazi)
 - [yatline.yazi](https://github.com/imsi32/yatline.yazi)
 
 ## Installation
