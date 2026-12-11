@@ -43,5 +43,15 @@ use = "yazi-rs/plugins:piper"
 rev = "bebf713"
 hash = "d1e0499cae5f3aeb628c267616d4b682"
 
+[[plugin.deps]]
+use = "yazi-rs/plugins:smart-paste"
+rev = "bebf713"
+hash = "5be02722d97561b6f7aec22429aa00be"
+
+[[plugin.deps]]
+use = "XYenon/clipboard"
+rev = "4b4b6c5"
+hash = "cdcc9c84c9757d585af78c87b012f38b"
+
 [flavor]
 deps = []

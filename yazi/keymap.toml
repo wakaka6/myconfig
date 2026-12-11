@@ -39,6 +39,23 @@ prepend_keymap = [
     "a",
   ], run = "plugin compress", desc = "Archive selected files" },
 
+  # paste into the hovered directory (or CWD when hovering a file); `pP` stays a plain force paste
+  { on = [
+    "p",
+    "p",
+  ], run = "plugin smart-paste", desc = "Paste into the hovered directory or CWD" },
+
+  # system clipboard (clipboard.yazi): yy / dd also put the files on the OS clipboard, P pastes from it
+  { on = [
+    "y",
+    "y",
+  ], run = [ "yank", "plugin clipboard -- --action=copy" ], desc = "Yank selected files (copy) + system clipboard" },
+  { on = [
+    "d",
+    "d",
+  ], run = [ "yank --cut", "plugin clipboard -- --action=copy" ], desc = "Yank selected files (cut) + system clipboard" },
+  { on = "P", run = "plugin clipboard -- --action=paste", desc = "Paste files from the system clipboard" },
+
 ]
 
 keymap = [
